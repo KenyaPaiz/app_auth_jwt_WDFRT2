@@ -1,5 +1,5 @@
 import { useForm } from 'react-hook-form';
-import { login } from '../api/auth';
+import { login, getProfileUser } from '../api/auth';
 
 function Login() {
     const {
@@ -13,7 +13,14 @@ function Login() {
         console.log(data.username)
         const response = await login(data.username, data.password)
         console.log(response)
+
+        //llamando el perfil del usuario
+        const perfil = await getProfileUser()
+        console.log(perfil)
     };
+
+
+
 
     return (
         <form className="card" onSubmit={handleSubmit(onSubmit)}>
